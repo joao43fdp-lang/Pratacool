@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valor Tangível | Cotação de Metais e Proteção Patrimonial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIÁVEIS DE CORES (DESIGN LARANJA/ESCURO) --- */
+        :root {
+            --primary-orange: #ff6f00; /* Laranja queimado vibrante */
+            --secondary-orange: #e65100; /* Laranja mais escuro para hover */
+            --dark-bg: #121212; /* Fundo quase preto */
+            --card-bg: #1e1e1e; /* Cinza chumbo */
+            --text-light: #f5f5f5;
+            --text-gray: #b0b0b0;
+            --gold: #ffd700;
+            --danger: #ef5350;
+            --success: #66bb6a;
+        }
+
+        /* --- RESET BÁSICO --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--card-bg);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--primary-orange);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            color: var(--primary-orange);
+            letter-spacing: 1px;
+        }
+
+        .btn-header {
+            background-color: var(--primary-orange);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-header:hover { background-color: var(--secondary-orange); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1589758438368-0ad531db3366?auto=format&fit=crop&w=1600&q=80'); /* Imagem de fundo genérica de cofre/metal */
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .hero span { color: var(--primary-orange); }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+            color: var(--text-gray);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-orange);
+            color: #fff;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.4);
+            transition: transform 0.2s;
+        }
+        .cta-button:hover { transform: scale(1.05); background-color: var(--secondary-orange); }
+
+        /* --- WIDGET TRADINGVIEW --- */
+        .market-data {
+            padding: 40px 5%;
+            background-color: var(--card-bg);
+            margin-top: -50px;
+            border-radius: 10px;
+            width: 90%;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--primary-orange);
+            margin-bottom: 40px;
+            font-size: 2rem;
+        }
+
+        /* --- SEÇÃO PRATA --- */
+        .silver-focus {
+            padding: 80px 10%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .silver-text { flex: 1; min-width: 300px; }
+        .silver-card {
+            flex: 1;
+            min-width: 300px;
+            background: var(--card-bg);
+            padding: 30px;
+            border-left: 5px solid silver;
+            border-radius: 8px;
+        }
+
+        .silver-text h2 { color: silver; margin-bottom: 20px; }
+        .highlight { color: var(--primary-orange); font-weight: bold; }
+
+        /* --- TABELA COMPARATIVA (CRIPTO VS METAIS) --- */
+        .comparison {
+            background-color: #181818;
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 20px;
+            border-bottom: 1px solid #333;
+        }
+
+        .comparison-table th {
+            background-color: #252525;
+            color: var(--primary-orange);
+            font-size: 1.2rem;
+        }
+
+        .col-metals { border-bottom: 3px solid var(--success) !important; }
+        .col-crypto { border-bottom: 3px solid var(--danger) !important; }
+
+        .check { color: var(--success); font-weight: bold; }
+        .cross { color: var(--danger); font-weight: bold; }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: black;
+            padding: 40px;
+            text-align: center;
+            color: var(--text-gray);
+            border-top: 1px solid #333;
+        }
+        
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .market-data { width: 100%; margin-top: 0; border-radius: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">VALOR TANGÍVEL</div>
+        <a href="#investir" class="btn-header">Investir Agora</a>
+    </header>
+
+    <section class="hero">
+        <h1>Quando o mundo digital falha,<br><span>O Real Permanece.</span></h1>
+        <p>Não deixe seu patrimônio virar fumaça ou pixels. Descubra porque a Prata e o Ouro são a única proteção verdadeira contra a inflação e crises globais.</p>
+        <a href="#investir" class="cta-button">Ver Cotação e Comprar</a>
+    </section>
+
+    <section class="market-data">
+        <h3 style="text-align:center; margin-bottom: 20px;">Cotação em Tempo Real (USD/oz)</h3>
+        <div class="tradingview-widget-container">
+            <div class="tradingview-widget-container__widget"></div>
+            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-tickers.js" async>
+            {
+            "symbols": [
+                {
+                "proName": "FX_IDC:XAUUSD",
+                "title": "Ouro (XAU/USD)"
+                },
+                {
+                "proName": "FX_IDC:XAGUSD",
+                "title": "Prata (XAG/USD)"
+                },
+                {
+                "proName": "TVC:PLATINUM",
+                "title": "Platina"
+                },
+                {
+                "proName": "INDEX:DXY",
+                "title": "Índice Dólar"
+                }
+            ],
+            "colorTheme": "dark",
+            "isTransparent": true,
+            "showSymbolLogo": true,
+            "locale": "br"
+            }
+            </script>
+        </div>
+        </section>
+
+    <section class="silver-focus">
+        <div class="silver-text">
+            <h2>A Oportunidade da Prata</h2>
+            <p>Enquanto todos olham para moedas virtuais sem lastro, a <span class="highlight">Prata Física</span> está enfrentando uma escassez histórica.</p>
+            <br>
+            <p><strong>Por que a Prata vai explodir?</strong></p>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>Necessária para Painéis Solares e Carros Elétricos.</li>
+                <li>Estoques globais nos níveis mais baixos em décadas.</li>
+                <li>Historicamente subvalorizada em relação ao ouro.</li>
+            </ul>
+        </div>
+        <div class="silver-card">
+            <h3>Potencial de Valorização</h3>
+            <p style="font-size: 3rem; color: silver; font-weight: 800; margin: 10px 0;">Alta</p>
+            <p style="color: var(--text-gray);">A demanda industrial supera a oferta mineira pelo 3º ano consecutivo.</p>
+            <a href="#investir" style="color: var(--primary-orange); text-decoration: underline; margin-top: 15px; display: block;">Ler relatório completo &rarr;</a>
+        </div>
+    </section>
+
+    <section class="comparison">
+        <h2 class="section-title">Valor Real vs. Ilusão Digital</h2>
+        <p>Entenda por que investidores institucionais estão fugindo da volatilidade digital.</p>
+        
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Característica</th>
+                    <th class="col-metals">Metais Preciosos</th>
+                    <th class="col-crypto">Criptomoedas</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Tangibilidade</td>
+                    <td><span class="check">Físico e Real</span></td>
+                    <td><span class="cross">Apenas Código</span></td>
+                </tr>
+                <tr>
+                    <td>Histórico de Valor</td>
+                    <td><span class="check">+5.000 Anos</span></td>
+                    <td><span class="cross">~15 Anos (Experimental)</span></td>
+                </tr>
+                <tr>
+                    <td>Risco de Perda Total</td>
+                    <td><span class="check">Praticamente Nulo</span></td>
+                    <td><span class="cross">Alto (Hacks/Esquecimento)</span></td>
+                </tr>
+                <tr>
+                    <td>Dependência de Energia</td>
+                    <td><span class="check">Independente</span></td>
+                    <td><span class="cross">100% Dependente</span></td>
+                </tr>
+                <tr>
+                    <td>Uso Industrial</td>
+                    <td><span class="check">Indispensável</span></td>
+                    <td><span class="cross">Nenhum</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="investir" style="background-color: var(--primary-orange); padding: 60px 20px; text-align: center; color: white;">
+        <h2 style="color: white; margin-bottom: 20px;">Comece sua Reserva de Valor Hoje</h2>
+        <p style="margin-bottom: 30px; font-size: 1.1rem;">Não espere a próxima crise bancária ou queda do Bitcoin. Garanta metais físicos agora.</p>
+        
+        <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+            <button onclick="alert('Link para corretora BullionVault ou similar')" style="background: black; color: white; border: none; padding: 15px 30px; font-size: 1rem; border-radius: 5px; cursor: pointer;">Comprar Ouro Físico</button>
+            <button onclick="alert('Link para compra de Prata')" style="background: white; color: var(--primary-orange); border: none; padding: 15px 30px; font-size: 1rem; border-radius: 5px; font-weight: bold; cursor: pointer;">Comprar Prata Pura</button>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.8rem; opacity: 0.8;">*Investimentos envolvem riscos. Faça sua própria análise.</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Valor Tangível - Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
